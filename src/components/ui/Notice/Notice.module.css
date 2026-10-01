@@ -1,0 +1,25 @@
+.notice {
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  border: 1px solid;
+}
+
+.info {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}

@@ -1,0 +1,38 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.pill {
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 9999px;
+}
+
+.blue {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.indigo {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.amber {
+  background: #fef3c7;
+  color: #92400e;
+}
