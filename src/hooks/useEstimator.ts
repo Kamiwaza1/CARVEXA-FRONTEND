@@ -14,6 +14,8 @@ export interface EstimatorForm {
   fuel: string;
   transmission: string;
   body: string;
+  /** Optional, only used to link to RDW; never sent to the price API. */
+  licensePlate: string;
 }
 
 export type EstimateState =
@@ -42,6 +44,7 @@ function resolveForm(catalog: Catalog | null, choice: Partial<EstimatorForm>): E
     fuel: pickValid(choice.fuel, catalog?.fuels ?? [], "petrol"),
     transmission: pickValid(choice.transmission, catalog?.transmissions ?? [], "manual"),
     body: pickValid(choice.body, catalog?.bodies ?? [], "unknown"),
+    licensePlate: choice.licensePlate ?? "",
   };
 }
 

@@ -1,6 +1,8 @@
 "use client";
 
+import { History } from "lucide-react";
 import { useState } from "react";
+import { HistoryModal } from "@/components/history/HistoryModal/HistoryModal";
 import { ListingResult } from "@/components/listing/ListingResult/ListingResult";
 import { ListingUrlPanel } from "@/components/listing/ListingUrlPanel/ListingUrlPanel";
 import { Button } from "@/components/ui/Button/Button";
@@ -9,6 +11,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl/SegmentedCont
 import { Toast } from "@/components/ui/Toast/Toast";
 import { useCatalog } from "@/hooks/useCatalog";
 import { useEstimator } from "@/hooks/useEstimator";
+import { useHistory } from "@/hooks/useHistory";
 import { useListingChecker } from "@/hooks/useListingChecker";
 import { useToast } from "@/hooks/useToast";
 import { formatMoney } from "@/lib/format";
@@ -33,6 +36,7 @@ export function EstimatorDashboard() {
   const catalog = catalogState.status === "ready" ? catalogState.catalog : null;
   const estimator = useEstimator(catalog);
   const listingChecker = useListingChecker();
+  const history = useHistory();
   const { toastMessage, showToast } = useToast();
 
   const { form, result } = estimator;
@@ -56,16 +60,15 @@ export function EstimatorDashboard() {
     <div className={styles.page}>
       <main className={styles.frame}>
         <header className={styles.header}>
+          <h1 className={styles.heading}>CARVEXA</h1>
           <div className={styles.headerRow}>
-            <div>
-              <h1 className={styles.heading}>CARVEXA</h1>
-              <p className={styles.subheading}>
-                {mode === "manual"
-                  ? "Estimate the asking price of a used car."
-                  : "Check whether a real listing's asking price looks fair."}
-              </p>
+            <div className={styles.headerActions}>
+              <SegmentedControl options={MODE_OPTIONS} value={mode} onChange={setMode} />
+              <Button variant="secondary" onClick={history.open}>
+                <History size={15} />
+                History
+              </Button>
             </div>
-            <SegmentedControl options={MODE_OPTIONS} value={mode} onChange={setMode} />
           </div>
         </header>
 
@@ -98,7 +101,7 @@ export function EstimatorDashboard() {
               <ValuationHero estimate={estimate} isLoading={result.status === "loading"} />
               <MetricsGrid year={form.year} mileageKm={estimator.mileage} estimate={estimate} />
               <div className={styles.bottomRow}>
-                <EstimateDetails estimate={estimate} />
+                <EstimateDetails estimate={estimate} licensePlate={form.licensePlate} />
                 <ExportCard disabled={!estimate} onPrint={() => window.print()} onCopy={copySummary} />
               </div>
             </section>
@@ -126,6 +129,7 @@ export function EstimatorDashboard() {
         )}
       </main>
 
+      <HistoryModal open={history.isOpen} state={history.state} onClose={history.close} onRetry={history.retry} />
       <Toast message={toastMessage} />
     </div>
   );

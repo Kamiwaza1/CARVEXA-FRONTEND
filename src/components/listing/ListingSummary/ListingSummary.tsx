@@ -45,10 +45,8 @@ export function ListingSummary({ evaluation }: { evaluation: ListingEvaluation }
     { icon: Gauge, label: "Mileage", value: `${listing.mileageKm.toLocaleString()} km` },
     { icon: Fuel, label: "Fuel", value: humanize(listing.fuel) },
     { icon: CarFront, label: "Transmission", value: humanize(listing.transmission) },
-    { icon: CarFront, label: "Body", value: humanize(listing.body) },
   ];
   if (listing.powerKw !== null) specs.push({ icon: Zap, label: "Power", value: `${Math.round(listing.powerKw)} kW` });
-  if (listing.doors !== null) specs.push({ icon: DoorOpen, label: "Doors", value: String(listing.doors) });
 
   return (
     <Card className={styles.card}>
@@ -106,15 +104,10 @@ export function ListingSummary({ evaluation }: { evaluation: ListingEvaluation }
           target="_blank"
           rel="noopener noreferrer"
           className={styles.plateButton}
-          title="Opens this plate's official record on RDW's public vehicle registry"
         >
-          <span className={styles.plate}>
-            <IdCard size={13} />
-            {listing.licensePlate}
-          </span>
           <span className={styles.rdwCheck}>
             <Landmark size={13} />
-            Check on RDW
+            RDW
             <ExternalLink size={11} />
           </span>
         </a>

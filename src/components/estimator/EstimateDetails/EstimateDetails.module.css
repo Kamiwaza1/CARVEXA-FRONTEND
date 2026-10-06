@@ -36,3 +36,22 @@
   font-weight: 700;
   color: #0f172a;
 }
+
+.rdwLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.rdwLink:hover {
+  text-decoration: underline;
+}
+
+.rdwHint {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}

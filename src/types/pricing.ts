@@ -65,3 +65,20 @@ export interface ListingEvaluation {
   /** (listedPriceEur - estimate.price) / estimate.price. Null when verdict is "low_confidence". */
   diffPct: number | null;
 }
+
+/** A past manual estimate, as reported by GET /history. Listing checks are never logged
+ * here — only POST /pricing/estimate records history. */
+export interface HistoryEntry {
+  id: number;
+  createdAt: string;
+  brand: string;
+  model: string;
+  year: number;
+  mileageKm: number;
+  fuel: string;
+  transmission: string;
+  body: string;
+  powerKw: number | null;
+  doors: number | null;
+  estimate: PriceEstimate;
+}

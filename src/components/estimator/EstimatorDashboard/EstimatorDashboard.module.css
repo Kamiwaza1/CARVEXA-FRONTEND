@@ -20,16 +20,26 @@
 .headerRow {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   flex-wrap: wrap;
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .heading {
-  font-size: 1.6rem;
+  font-family: "Cinzel", serif;
+  font-size: 3rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  color: #0f172a;
+  letter-spacing: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  max-width: 100%;
+  color: #0f42ba;
 }
 
 .subheading {
@@ -78,5 +88,10 @@
 
   .grid {
     padding: 18px;
+  }
+
+  .heading {
+    font-size: 2.1rem;
+    letter-spacing: 5px;
   }
 }

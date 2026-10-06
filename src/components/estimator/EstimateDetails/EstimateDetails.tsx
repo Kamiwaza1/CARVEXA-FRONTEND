@@ -1,10 +1,19 @@
-import { SlidersHorizontal } from "lucide-react";
+import { ExternalLink, SlidersHorizontal } from "lucide-react";
 import { Card } from "@/components/ui/Card/Card";
-import { formatMoney } from "@/lib/format";
+import { formatMoney, rdwLookupUrl } from "@/lib/format";
 import type { PriceEstimate } from "@/types/pricing";
 import styles from "./EstimateDetails.module.css";
 
-export function EstimateDetails({ estimate }: { estimate: PriceEstimate | null }) {
+/** Dutch plates are 6 letters/digits (dashes optional), e.g. GGZ-52-H. */
+const isPlausiblePlate = (plate: string) => /^[A-Z0-9]{6}$/i.test(plate.replace(/[\s-]/g, ""));
+
+export function EstimateDetails({
+  estimate,
+  licensePlate = "",
+}: {
+  estimate: PriceEstimate | null;
+  licensePlate?: string;
+}) {
   const rows = [
     { label: "Model version:", value: estimate?.modelVersion },
     { label: "Lower bound:", value: estimate && formatMoney(estimate.rangeLow, estimate.currency) },
@@ -26,6 +35,20 @@ export function EstimateDetails({ estimate }: { estimate: PriceEstimate | null }
           </div>
         ))}
       </div>
+
+      {isPlausiblePlate(licensePlate) ? (
+        <a
+          href={rdwLookupUrl(licensePlate)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.rdwLink}
+        >
+          View {licensePlate} on RDW
+          <ExternalLink size={12} />
+        </a>
+      ) : (
+        <span className={styles.rdwHint}>Enter a license plate to open the car on RDW.</span>
+      )}
     </Card>
   );
 }

@@ -1,4 +1,4 @@
-import { Calendar, Car, CarFront, Fuel, Gauge, RotateCcw, SlidersHorizontal, Sparkles, Tag } from "lucide-react";
+import { Calendar, Car, CarFront, Fuel, Gauge, IdCard, RotateCcw, SlidersHorizontal, Sparkles, Tag } from "lucide-react";
 import { Button } from "@/components/ui/Button/Button";
 import { Card } from "@/components/ui/Card/Card";
 import { FieldLabel } from "@/components/ui/FieldLabel/FieldLabel";
@@ -135,6 +135,22 @@ export function ParametersPanel({
           onChange={(value) => onFieldChange("body", value)}
           disabled={disabled}
         />
+
+        <div className={styles.section}>
+          <FieldLabel htmlFor="license-plate">License plate (optional)</FieldLabel>
+          <IconField icon={IdCard}>
+            <input
+              id="license-plate"
+              type="text"
+              maxLength={8}
+              autoComplete="off"
+              placeholder="e.g. GGZ-52-H"
+              value={form.licensePlate}
+              onChange={(e) => onFieldChange("licensePlate", e.target.value.toUpperCase())}
+              disabled={disabled}
+            />
+          </IconField>
+        </div>
 
         <Button type="submit" fullWidth className={styles.submit} disabled={!isValid || isSubmitting}>
           <Sparkles size={18} />
