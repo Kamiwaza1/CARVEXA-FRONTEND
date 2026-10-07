@@ -12,9 +12,12 @@
 }
 
 .title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -40,4 +43,11 @@
 
 .submit {
   margin-top: 4px;
+}
+
+.hint {
+  margin-top: -8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
 }

@@ -7,23 +7,28 @@
 .icon {
   position: absolute;
   left: 12px;
-  color: #64748b;
+  color: var(--text-muted);
   pointer-events: none;
 }
 
 .group > input,
 .group > select {
   width: 100%;
-  padding: 10px 12px 10px 38px;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #0f172a;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  padding: 11px 12px 11px 38px;
+  font-size: 0.92rem;
+  font-weight: 400;
+  min-height: 44px;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+}
+
+.group > input::placeholder {
+  color: var(--text-dim);
 }
 
 .group > input:focus,
 .group > select:focus {
-  background: #ffffff;
+  background: var(--bg-input);
 }

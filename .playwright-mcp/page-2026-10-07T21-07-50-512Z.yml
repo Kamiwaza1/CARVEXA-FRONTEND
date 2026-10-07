@@ -1,0 +1,103 @@
+- generic [active] [ref=e1]:
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - heading "CARVEXA" [level=1] [ref=e5]
+      - generic [ref=e7]:
+        - generic [ref=e8]:
+          - button "Manual Entry" [ref=e9] [cursor=pointer]
+          - button "Check a Listing" [ref=e10] [cursor=pointer]
+        - button "History" [ref=e11] [cursor=pointer]
+    - generic [ref=e16]:
+      - complementary [ref=e17]:
+        - generic [ref=e18]:
+          - heading "Vehicle Parameters" [level=2] [ref=e19]
+          - button "Reset" [ref=e21] [cursor=pointer]
+        - generic [ref=e25]:
+          - generic [ref=e26]:
+            - generic [ref=e27]: Transmission
+            - generic [ref=e28]:
+              - button "Manual" [disabled] [ref=e29] [cursor=pointer]
+              - button "Automatic" [disabled] [ref=e30] [cursor=pointer]
+          - generic [ref=e31]:
+            - generic [ref=e32]: Brand
+            - combobox "Brand" [disabled] [ref=e34]
+          - generic [ref=e35]:
+            - generic [ref=e36]: Model
+            - combobox "Model" [disabled] [ref=e38]
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - generic [ref=e41]: Model Year
+              - combobox "Model Year" [disabled] [ref=e43]
+            - generic [ref=e44]:
+              - generic [ref=e45]: Odometer (km)
+              - spinbutton "Odometer (km)" [disabled] [ref=e47]
+          - generic [ref=e48]:
+            - generic [ref=e49]: Fuel
+            - combobox "Fuel" [disabled] [ref=e51]
+          - generic [ref=e52]:
+            - generic [ref=e53]: Body Type
+            - combobox "Body Type" [disabled] [ref=e55]
+          - generic [ref=e56]:
+            - generic [ref=e57]: License plate (optional)
+            - textbox "License plate (optional)" [disabled] [ref=e59]:
+              - /placeholder: e.g. GGZ-52-H
+          - button "Estimate Price" [disabled] [ref=e60]
+      - generic [ref=e64]:
+        - generic [ref=e65]: Loading vehicle catalog…
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - generic [ref=e69]: Estimated Asking Price
+              - generic [ref=e70]:
+                - generic [ref=e71]: —
+                - generic [ref=e72]: No estimate yet
+            - generic [ref=e73]: "Range: —"
+          - generic [ref=e75]:
+            - generic [ref=e76]: Estimated Price Range
+            - generic [ref=e87]:
+              - generic [ref=e88]: —
+              - generic [ref=e89]: Estimate (—)
+              - generic [ref=e90]: —
+          - generic [ref=e91]:
+            - generic [ref=e92]: MODEL NOTES
+            - paragraph [ref=e97]: Run an estimate to see any reliability notes from the model.
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - generic [ref=e100]: Vehicle Age
+            - generic [ref=e104]:
+              - generic [ref=e105]: —
+              - generic [ref=e106]: years
+            - generic [ref=e107]: —
+          - generic [ref=e108]:
+            - generic [ref=e109]: Mileage / Year
+            - generic [ref=e114]:
+              - generic [ref=e115]: —
+              - generic [ref=e116]: km / yr
+            - generic [ref=e117]: Enter an odometer reading
+          - generic [ref=e118]:
+            - generic [ref=e119]: Range Spread
+            - generic [ref=e124]:
+              - generic [ref=e125]: —
+              - generic [ref=e126]: of estimate
+            - generic [ref=e127]: Run an estimate
+        - generic [ref=e128]:
+          - generic [ref=e129]:
+            - generic [ref=e130]: Estimate Details
+            - generic [ref=e132]:
+              - generic [ref=e133]:
+                - generic [ref=e134]: "Model version:"
+                - generic [ref=e135]: —
+              - generic [ref=e136]:
+                - generic [ref=e137]: "Lower bound:"
+                - generic [ref=e138]: —
+              - generic [ref=e139]:
+                - generic [ref=e140]: "Upper bound:"
+                - generic [ref=e141]: —
+            - generic [ref=e142]: Enter a license plate to open the car on RDW.
+          - generic [ref=e143]:
+            - generic [ref=e144]: Export Estimate
+            - generic [ref=e149]:
+              - button "Print / Save PDF" [disabled] [ref=e150]
+              - button "Copy Summary" [disabled] [ref=e155]
+  - button "Open Next.js Dev Tools" [ref=e164] [cursor=pointer]
+  - alert [ref=e168]

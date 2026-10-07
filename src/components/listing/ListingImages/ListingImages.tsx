@@ -17,7 +17,7 @@ export function ListingImages({ imageUrls, title }: ListingImagesProps) {
   if (imageUrls.length === 0) {
     return (
       <Card size="md" className={styles.empty}>
-        <ImageOff size={22} color="#94a3b8" />
+        <ImageOff size={22} color="#8a8a7c" />
         <span>No photos found on this listing</span>
       </Card>
     );

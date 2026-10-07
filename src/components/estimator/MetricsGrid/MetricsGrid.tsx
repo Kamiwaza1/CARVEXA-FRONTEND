@@ -22,21 +22,21 @@ export function MetricsGrid({ year, mileageKm, estimate }: MetricsGridProps) {
     <div className={styles.grid}>
       <MetricCard
         label="Vehicle Age"
-        headerIcon={<Calendar size={15} color="#475569" />}
+        headerIcon={<Calendar size={15} color="#5c5c52" />}
         value={age}
         unit="years"
         footnote={year === "" ? "—" : `Model year ${year}`}
       />
       <MetricCard
         label="Mileage / Year"
-        headerIcon={<Gauge size={15} color="#475569" />}
+        headerIcon={<Gauge size={15} color="#5c5c52" />}
         value={kmPerYear}
         unit="km / yr"
         footnote={mileageKm === null ? "Enter an odometer reading" : `${mileageKm.toLocaleString()} km total`}
       />
       <MetricCard
         label="Range Spread"
-        headerIcon={<TrendingUp size={15} color="#475569" />}
+        headerIcon={<TrendingUp size={15} color="#5c5c52" />}
         value={spreadPct}
         unit="of estimate"
         footnote={estimate ? "Band around the point estimate" : "Run an estimate"}

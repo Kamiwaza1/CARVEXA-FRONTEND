@@ -1,44 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
-
 :root {
-  --bg-canvas: #f4f6fa;
-  --bg-card: #ffffff;
-  --bg-card-subtle: #f8fafc;
-  --bg-input: #f1f5f9;
+  --bg-canvas: #e7e5d6;
+  --frame-bg: #e7e5d6;
+  --surface: #ffffff;
+  --surface-2: #f2f0e3;
+  --bg-input: #ffffff;
+
+  --ink: #111111;
+  --line: rgba(17, 17, 17, 0.14);
+  --line-strong: rgba(17, 17, 17, 0.4);
+
+  --text-primary: #111111;
+  --text-secondary: #33332e;
+  --text-muted: #5c5c52;
+  --text-dim: #8a8a7c;
+
+  --lime: #e6ec3c;
+  --accent: #111111;
+  --accent-strong: #000000;
+  --accent-wash: #eef08c;
+  --accent-ink: #ffffff;
+
+  --positive: #1f6b3f;
+  --positive-wash: #d5efd9;
+  --danger: #9b1c12;
+  --danger-wash: #ffd9d2;
+
+  --font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
   
-  --border-light: #e2e8f0;
-  --border-medium: #cbd5e1;
-  --border-focus: #3b82f6;
+  --radius: 22px;
+  --shadow: none;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-white: #ffffff;
-
-  --primary-blue: #1d4ed8;
-  --primary-blue-hover: #1e40af;
-  --primary-blue-light: #eff6ff;
-  --primary-blue-border: #bfdbfe;
-
-  --accent-teal: #14b8a6;
-  --accent-teal-bg: #ccfbf1;
-  --accent-green: #10b981;
-  --accent-green-bg: #d1fae5;
-  --accent-amber: #f59e0b;
-  --accent-amber-bg: #fef3c7;
-  --accent-rose: #ef4444;
-  --accent-rose-bg: #fee2e2;
-
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-
-  --font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  color-scheme: light;
 }
 
 * {
@@ -54,9 +46,11 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -19px -19px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 /* Base button and inputs */
@@ -65,19 +59,39 @@ button {
   border: none;
   background: none;
   font-family: inherit;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 input, select {
   font-family: inherit;
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--ink);
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 input:focus, select:focus {
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--lime);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+select option {
+  background: #ffffff;
+  color: #11151c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Animations */
@@ -99,7 +113,7 @@ input:focus, select:focus {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #22c55e;
+  background-color: var(--positive);
   animation: pulseGlow 2s infinite ease-in-out;
   display: inline-block;
 }
@@ -108,7 +122,7 @@ input:focus, select:focus {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #3b82f6;
+  background-color: var(--accent);
   animation: pulseGlow 2s infinite ease-in-out;
   display: inline-block;
 }
@@ -122,9 +136,9 @@ input:focus, select:focus {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #111111;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #5c5c52;
 }

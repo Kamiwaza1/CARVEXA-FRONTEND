@@ -23,7 +23,7 @@ export function EstimateDetails({
   return (
     <Card size="md" className={styles.card}>
       <div className={styles.title}>
-        <SlidersHorizontal size={16} color="#2563eb" />
+        <SlidersHorizontal size={16} color="#111111" />
         Estimate Details
       </div>
 

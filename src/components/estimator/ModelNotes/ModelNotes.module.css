@@ -12,19 +12,19 @@
 }
 
 .icon {
-  color: #2563eb;
+  color: var(--accent);
 }
 
 .title {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .description,
 .list {
   font-size: 0.82rem;
-  color: #475569;
+  color: var(--text-secondary);
   line-height: 1.45;
 }
 

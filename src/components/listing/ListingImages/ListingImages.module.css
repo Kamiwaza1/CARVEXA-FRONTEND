@@ -9,9 +9,9 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: #f1f5f9;
+  background: var(--surface-2);
 }
 
 .mainImage {
@@ -30,16 +30,16 @@
   flex: 0 0 auto;
   width: 64px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 2px solid transparent;
-  background: #f1f5f9;
+  background: var(--surface-2);
   cursor: pointer;
   padding: 0;
 }
 
 .thumbActive {
-  border-color: #2563eb;
+  border-color: var(--accent);
 }
 
 .thumbImage {
@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #94a3b8;
+  color: var(--text-dim);
   font-size: 0.85rem;
   font-weight: 600;
 }

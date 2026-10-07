@@ -25,7 +25,7 @@ export function HistoryModal({ open, state, onClose, onRetry }: HistoryModalProp
   return (
     <Modal open={open} onClose={onClose}>
       <div className={styles.header}>
-        <Clock size={18} color="#2563eb" />
+        <Clock size={18} color="#111111" />
         <h2 className={styles.title}>Past Estimates</h2>
       </div>
       <p className={styles.subtitle}>

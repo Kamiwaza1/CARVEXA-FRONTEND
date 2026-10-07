@@ -24,7 +24,7 @@ export function ListingUrlPanel({ url, isValid, isSubmitting, onUrlChange, onRes
     <Card as="aside" className={styles.panel}>
       <div className={styles.header}>
         <h2 className={styles.title}>
-          <Link2 size={18} color="#2563eb" />
+          <Link2 size={18} color="#111111" />
           Check a Listing
         </h2>
         <Button variant="ghost" onClick={onReset} title="Clear">

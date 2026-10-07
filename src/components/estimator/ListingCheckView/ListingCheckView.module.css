@@ -1,0 +1,24 @@
+.grid {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 28px;
+  padding: 28px 32px 36px;
+}
+
+.analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    padding: 18px;
+  }
+}

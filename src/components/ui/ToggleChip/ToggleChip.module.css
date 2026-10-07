@@ -2,18 +2,16 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 7px 14px;
   border-radius: 9999px;
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #e2e8f0;
-  transition: all 0.15s ease;
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--ink);
 }
 
 .active {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-color: #bfdbfe;
+  background: var(--lime);
+  color: var(--ink);
 }

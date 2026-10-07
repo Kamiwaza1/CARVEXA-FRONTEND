@@ -1,5 +1,5 @@
-import { EstimatorDashboard } from "@/components/estimator/EstimatorDashboard/EstimatorDashboard";
+import { ModeSelector } from "@/components/estimator/ModeSelector/ModeSelector";
 
 export default function HomePage() {
-  return <EstimatorDashboard />;
+  return <ModeSelector />;
 }

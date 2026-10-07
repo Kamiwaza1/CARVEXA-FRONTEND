@@ -91,7 +91,7 @@ export function ListingSummary({ evaluation }: { evaluation: ListingEvaluation }
       <div className={styles.specGrid}>
         {specs.map((spec) => (
           <div key={spec.label} className={styles.specItem}>
-            <spec.icon size={14} color="#64748b" />
+            <spec.icon size={14} color="#5c5c52" />
             <span className={styles.specLabel}>{spec.label}</span>
             <span className={styles.specValue}>{spec.value}</span>
           </div>

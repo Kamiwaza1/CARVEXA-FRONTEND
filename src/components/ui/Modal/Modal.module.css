@@ -1,8 +1,8 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(17, 17, 17, 0.55);
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,12 +11,14 @@
 }
 
 .content {
-  background: #ffffff;
-  border-radius: 20px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 28px;
   width: 100%;
   max-width: 580px;
   padding: 28px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: 8px 8px 0 var(--ink);
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -28,12 +30,12 @@
   position: absolute;
   top: 20px;
   right: 20px;
-  color: #64748b;
+  color: var(--text-muted);
   padding: 6px;
-  border-radius: 8px;
+  border-radius: 9999px;
 }
 
 .closeBtn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--lime);
+  color: var(--ink);
 }

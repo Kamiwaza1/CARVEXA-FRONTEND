@@ -13,7 +13,7 @@ export function ExportCard({ disabled, onPrint, onCopy }: ExportCardProps) {
   return (
     <Card size="md" className={styles.card}>
       <div className={styles.title}>
-        <FileCheck2 size={16} color="#2563eb" />
+        <FileCheck2 size={16} color="#111111" />
         Export Estimate
       </div>
 

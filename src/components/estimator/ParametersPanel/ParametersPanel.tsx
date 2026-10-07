@@ -42,7 +42,7 @@ export function ParametersPanel({
     <Card as="aside" className={styles.panel}>
       <div className={styles.header}>
         <h2 className={styles.title}>
-          <SlidersHorizontal size={18} color="#2563eb" />
+          <SlidersHorizontal size={18} color="#111111" />
           Vehicle Parameters
         </h2>
         <Button variant="ghost" onClick={onReset} title="Reset to default">
@@ -107,7 +107,7 @@ export function ParametersPanel({
                 min={0}
                 max={1_000_000}
                 step={1000}
-                placeholder="e.g. 60000"
+                placeholder="e.g. 60000…"
                 value={form.mileageKm}
                 onChange={(e) => onFieldChange("mileageKm", e.target.value)}
                 disabled={disabled}
@@ -152,10 +152,21 @@ export function ParametersPanel({
           </IconField>
         </div>
 
-        <Button type="submit" fullWidth className={styles.submit} disabled={!isValid || isSubmitting}>
+        <Button
+          type="submit"
+          fullWidth
+          className={styles.submit}
+          disabled={!isValid || isSubmitting}
+          aria-describedby={!isValid ? "estimate-hint" : undefined}
+        >
           <Sparkles size={18} />
-          {isSubmitting ? "Estimating..." : "Estimate Price"}
+          {isSubmitting ? "Estimating…" : "Estimate price"}
         </Button>
+        {!isValid && !disabled && (
+          <p id="estimate-hint" className={styles.hint}>
+            Add the odometer reading to get an estimate.
+          </p>
+        )}
       </form>
     </Card>
   );

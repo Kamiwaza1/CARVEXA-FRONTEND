@@ -12,9 +12,12 @@
 }
 
 .title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -22,7 +25,7 @@
 
 .description {
   font-size: 0.86rem;
-  color: #64748b;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -48,14 +51,14 @@
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .exampleChip {
   padding: 3px 10px;
   border-radius: 9999px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: transparent;
+  border: 1px solid var(--line);
   font-weight: 600;
-  color: #475569;
+  color: var(--text-secondary);
 }

@@ -16,12 +16,12 @@ export function ValuationHero({ estimate, isLoading }: ValuationHeroProps) {
     <Card className={styles.hero}>
       <div className={styles.summary}>
         <div>
-          <div className={styles.eyebrow}>Estimated Asking Price</div>
+          <div className={styles.eyebrow}>Estimated asking price</div>
           <div className={styles.priceGroup}>
             <span className={styles.price}>
               {estimate ? formatMoney(estimate.price, estimate.currency) : isLoading ? "…" : "—"}
             </span>
-            <span className={styles.priceSub}>{estimate ? `${estimate.currency} point estimate` : "No estimate yet"}</span>
+            <span className={styles.priceSub}>{estimate ? `${estimate.currency} point estimate` : "Enter the car's details to see a price"}</span>
           </div>
         </div>
 

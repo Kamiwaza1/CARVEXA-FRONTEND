@@ -15,7 +15,7 @@ export function PriceRangeGauge({ estimate }: { estimate: PriceEstimate | null }
     <div className={styles.gauge}>
       <div className={styles.header}>
         <div className={styles.title}>
-          <BarChart3 size={16} color="#2563eb" />
+          <BarChart3 size={16} color="#111111" />
           Estimated Price Range
         </div>
       </div>

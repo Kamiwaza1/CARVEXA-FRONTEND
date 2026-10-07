@@ -11,7 +11,7 @@ export function ModelNotes({ estimate }: { estimate: PriceEstimate | null }) {
     <div className={styles.box}>
       <div className={styles.header}>
         <ShieldCheck size={18} className={styles.icon} />
-        <span className={styles.title}>MODEL NOTES</span>
+        <span className={styles.title}>Model notes</span>
         {estimate && <Badge tone={hasWarnings ? "amber" : "green"}>{hasWarnings ? "Check details" : "No warnings"}</Badge>}
       </div>
 

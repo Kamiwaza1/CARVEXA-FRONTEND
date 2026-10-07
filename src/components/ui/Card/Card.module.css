@@ -1,11 +1,10 @@
 .card {
-  background: transparent;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
 }
 
-.lg {
-  border-radius: 0;
-}
-
+.lg,
 .md {
-  border-radius: 0;
+  border-radius: var(--radius);
 }
