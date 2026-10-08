@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.claude
+.playwright-mcp
+.DS_Store
+*.tsbuildinfo
+Dockerfile
+.dockerignore

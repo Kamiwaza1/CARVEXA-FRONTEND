@@ -22,7 +22,7 @@ export function ModeSelector() {
         </span>
         <span className={styles.plate}>
           <span className={styles.strip}>NL</span>
-          <span className={styles.plateText}>GGZ-52-H</span>
+          <span className={styles.plateText}>CARVEXA</span>
         </span>
         <span className={styles.plateNote}>Prices checked against the Dutch market</span>
       </aside>

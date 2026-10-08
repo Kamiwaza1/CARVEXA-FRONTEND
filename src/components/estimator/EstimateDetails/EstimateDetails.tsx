@@ -15,7 +15,6 @@ export function EstimateDetails({
   licensePlate?: string;
 }) {
   const rows = [
-    { label: "Model version:", value: estimate?.modelVersion },
     { label: "Lower bound:", value: estimate && formatMoney(estimate.rangeLow, estimate.currency) },
     { label: "Upper bound:", value: estimate && formatMoney(estimate.rangeHigh, estimate.currency) },
   ];

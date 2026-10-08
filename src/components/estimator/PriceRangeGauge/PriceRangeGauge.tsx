@@ -5,10 +5,20 @@ import styles from "./PriceRangeGauge.module.css";
 
 const SEGMENT_COUNT = 5;
 
-/** Shows where the point estimate sits inside the model's low–high range. */
-export function PriceRangeGauge({ estimate }: { estimate: PriceEstimate | null }) {
+interface PriceRangeGaugeProps {
+  estimate: PriceEstimate | null;
+  /** Marketplace price to compare against the range. When set, it becomes the marker and the estimate a tick. */
+  comparePrice?: number | null;
+  compareLabel?: string;
+}
+
+/** Shows where a price (the estimate, or a listing's asking price) sits inside the low–high range. */
+export function PriceRangeGauge({ estimate, comparePrice = null, compareLabel = "Asking" }: PriceRangeGaugeProps) {
   const span = estimate ? estimate.rangeHigh - estimate.rangeLow : 0;
-  const position = estimate && span > 0 ? ((estimate.price - estimate.rangeLow) / span) * 100 : 50;
+  const positionOf = (value: number) => (estimate && span > 0 ? ((value - estimate.rangeLow) / span) * 100 : 50);
+  const clamp = (value: number) => Math.min(Math.max(value, 0), 100);
+  const comparing = estimate !== null && comparePrice !== null;
+  const markerPosition = estimate ? clamp(positionOf(comparing ? comparePrice : estimate.price)) : 50;
   const money = (value: number) => (estimate ? formatMoney(value, estimate.currency) : "—");
 
   return (
@@ -22,10 +32,19 @@ export function PriceRangeGauge({ estimate }: { estimate: PriceEstimate | null }
 
       <div className={styles.trackContainer}>
         {estimate && (
-          <div className={styles.cursor} style={{ left: `${Math.min(Math.max(position, 0), 100)}%` }}>
-            <div className={styles.cursorTag}>• ESTIMATE</div>
+          <div className={styles.cursor} style={{ left: `${markerPosition}%` }}>
+            <div className={styles.cursorTag}>
+              {comparing ? `${compareLabel} ${money(comparePrice)}` : "• ESTIMATE"}
+            </div>
             <div className={styles.cursorArrow} />
           </div>
+        )}
+        {comparing && estimate && (
+          <div
+            className={styles.estimateTick}
+            style={{ left: `${clamp(positionOf(estimate.price))}%` }}
+            aria-hidden="true"
+          />
         )}
 
         <div className={styles.bar}>

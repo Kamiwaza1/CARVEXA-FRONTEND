@@ -12,17 +12,13 @@ import styles from "./ListingResult.module.css";
 
 export function ListingResult({ evaluation }: { evaluation: ListingEvaluation }) {
   const { toastMessage, showToast } = useToast();
-  const { listing, estimate, verdict, diffPct } = evaluation;
+  const { listing, estimate } = evaluation;
 
   const copySummary = async () => {
-    const verdictText =
-      verdict === "low_confidence"
-        ? "not confident enough to judge"
-        : `${verdict}${diffPct !== null ? ` (${diffPct > 0 ? "+" : ""}${(diffPct * 100).toFixed(1)}%)` : ""}`;
     const summary =
       `${listing.title} — ${listing.listedPriceEur !== null ? formatMoney(listing.listedPriceEur, estimate.currency) : "price unknown"}, ` +
       `our estimate: ${formatMoney(estimate.price, estimate.currency)} (${formatMoney(estimate.rangeLow, estimate.currency)} – ${formatMoney(estimate.rangeHigh, estimate.currency)}). ` +
-      `Verdict: ${verdictText}. ${listing.url}`;
+      listing.url;
     try {
       await navigator.clipboard.writeText(summary);
       showToast("Summary copied to clipboard");
@@ -38,7 +34,12 @@ export function ListingResult({ evaluation }: { evaluation: ListingEvaluation })
         <ListingSummary evaluation={evaluation} />
       </div>
 
-      <ValuationHero estimate={estimate} isLoading={false} />
+      <ValuationHero
+        estimate={estimate}
+        isLoading={false}
+        comparePrice={listing.listedPriceEur}
+        compareLabel={listing.isAuctionBid ? "Starting bid" : "Asking"}
+      />
 
       <ExportCard disabled={false} onPrint={() => window.print()} onCopy={copySummary} />
 

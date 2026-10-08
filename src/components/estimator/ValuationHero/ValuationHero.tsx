@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/Badge/Badge";
 import { Card } from "@/components/ui/Card/Card";
 import { formatMoney } from "@/lib/format";
 import type { PriceEstimate } from "@/types/pricing";
@@ -9,9 +8,12 @@ import styles from "./ValuationHero.module.css";
 interface ValuationHeroProps {
   estimate: PriceEstimate | null;
   isLoading: boolean;
+  /** Listing asking price to mark on the range gauge. */
+  comparePrice?: number | null;
+  compareLabel?: string;
 }
 
-export function ValuationHero({ estimate, isLoading }: ValuationHeroProps) {
+export function ValuationHero({ estimate, isLoading, comparePrice, compareLabel }: ValuationHeroProps) {
   return (
     <Card className={styles.hero}>
       <div className={styles.summary}>
@@ -26,18 +28,13 @@ export function ValuationHero({ estimate, isLoading }: ValuationHeroProps) {
         </div>
 
         <div className={styles.meta}>
-          {estimate && (
-            <Badge tone="indigo" shape="pill">
-              Model {estimate.modelVersion}
-            </Badge>
-          )}
           <div className={styles.range}>
             Range: {estimate ? `${formatMoney(estimate.rangeLow, estimate.currency)} — ${formatMoney(estimate.rangeHigh, estimate.currency)}` : "—"}
           </div>
         </div>
       </div>
 
-      <PriceRangeGauge estimate={estimate} />
+      <PriceRangeGauge estimate={estimate} comparePrice={comparePrice} compareLabel={compareLabel} />
       <ModelNotes estimate={estimate} />
     </Card>
   );

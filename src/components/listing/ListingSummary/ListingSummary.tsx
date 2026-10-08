@@ -21,24 +21,8 @@ const SOURCE_LABEL: Record<string, string> = {
   autoscout24: "AutoScout24",
 };
 
-const VERDICT: Record<
-  string,
-  { label: string; tone: "green" | "amber" | "blue" | "indigo" }
-> = {
-  underpriced: { label: "Underpriced", tone: "green" },
-  overpriced: { label: "Overpriced", tone: "amber" },
-  fair: { label: "Fair price", tone: "blue" },
-  low_confidence: { label: "Not confident enough to judge", tone: "indigo" },
-};
-
-function formatDiff(diffPct: number): string {
-  const pct = (diffPct * 100).toFixed(1);
-  return diffPct > 0 ? `+${pct}%` : `${pct}%`;
-}
-
 export function ListingSummary({ evaluation }: { evaluation: ListingEvaluation }) {
-  const { listing, verdict, diffPct } = evaluation;
-  const verdictInfo = VERDICT[verdict] ?? VERDICT.low_confidence;
+  const { listing } = evaluation;
 
   const specs: Array<{ icon: typeof Calendar; label: string; value: string }> = [
     { icon: Calendar, label: "Year", value: String(listing.year) },
@@ -79,12 +63,6 @@ export function ListingSummary({ evaluation }: { evaluation: ListingEvaluation }
           <div className={styles.price}>
             {listing.listedPriceEur !== null ? formatMoney(listing.listedPriceEur, evaluation.estimate.currency) : "—"}
           </div>
-        </div>
-        <div className={styles.verdictGroup}>
-          <Badge tone={verdictInfo.tone} shape="pill">
-            {verdictInfo.label}
-          </Badge>
-          {diffPct !== null && <span className={styles.diff}>{formatDiff(diffPct)} vs. our estimate</span>}
         </div>
       </div>
 

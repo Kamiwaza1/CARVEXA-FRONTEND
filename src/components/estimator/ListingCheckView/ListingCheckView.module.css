@@ -1,24 +1,85 @@
-.grid {
-  display: grid;
-  grid-template-columns: 390px 1fr;
-  gap: 28px;
-  padding: 28px 32px 36px;
+.view {
+  padding: 0 40px 24px;
 }
 
-.analytics {
+/* The URL box sits centered; once a listing is checked it collapses away. */
+.panelWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.panelWrap[data-collapsed="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(560px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 15vh, 150px) 0 8px;
+}
+
+.result {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding-top: 8px;
+  animation: resultIn 0.4s ease-out 0.2s both;
 }
 
-@media (max-width: 1080px) {
-  .grid {
-    grid-template-columns: 1fr;
+.dock {
+  position: sticky;
+  bottom: 16px;
+  z-index: 10;
+  margin-top: 28px;
+  animation: dockIn 0.4s ease-out 0.25s both;
+}
+
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes resultIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (max-width: 768px) {
-  .grid {
-    padding: 18px;
+  .view {
+    padding: 0 18px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelWrap {
+    transition: none;
+  }
+
+  .result,
+  .dock {
+    animation: none;
   }
 }

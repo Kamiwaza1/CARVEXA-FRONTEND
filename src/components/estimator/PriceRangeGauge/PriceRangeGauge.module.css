@@ -55,6 +55,18 @@
   border-top: 5px solid var(--accent);
 }
 
+.estimateTick {
+  position: absolute;
+  bottom: -4px;
+  width: 4px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+  z-index: 1;
+}
+
 .bar {
   display: flex;
   height: 10px;

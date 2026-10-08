@@ -34,8 +34,8 @@ export function ListingUrlPanel({ url, isValid, isSubmitting, onUrlChange, onRes
       </div>
 
       <p className={styles.description}>
-        Paste a car listing URL. We&apos;ll read its details, price it with the same model as
-        the manual estimator, and tell you if the asking price looks high, low, or fair.
+        Paste a car listing URL. We&apos;ll read its details and show you what the car is worth
+        next to the asking price.
       </p>
 
       <form
