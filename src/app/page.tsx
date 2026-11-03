@@ -1,5 +1,11 @@
-import { ModeSelector } from "@/components/estimator/ModeSelector/ModeSelector";
+import { Hero } from "@/components/estimator/Hero/Hero";
+import { ListingCheckView } from "@/components/estimator/ListingCheckView/ListingCheckView";
 
 export default function HomePage() {
-  return <ModeSelector />;
+  return (
+    <>
+      <Hero />
+      <ListingCheckView />
+    </>
+  );
 }

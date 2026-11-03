@@ -19,6 +19,14 @@ interface HistoryEntryDto {
   currency: string;
   warnings: string[];
   model_version: string;
+  kind: string;
+  listing_url: string | null;
+  listing_source: string | null;
+  listing_title: string | null;
+  listed_price_eur: number | null;
+  verdict: string | null;
+  diff_pct: number | null;
+  has_result: boolean;
 }
 
 interface HistoryListDto {
@@ -51,5 +59,17 @@ export async function fetchHistory(limit = 50, signal?: AbortSignal): Promise<Hi
       // not persisted to history yet (the history table predates the confidence-signal work)
       confidenceSpreadPct: null,
     },
+    hasResult: item.has_result,
+    listing:
+      item.kind === "listing" && item.listing_url
+        ? {
+            url: item.listing_url,
+            source: item.listing_source,
+            title: item.listing_title,
+            listedPriceEur: item.listed_price_eur,
+            verdict: item.verdict,
+            diffPct: item.diff_pct,
+          }
+        : null,
   }));
 }

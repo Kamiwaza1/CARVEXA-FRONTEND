@@ -10,13 +10,18 @@ export type ListingCheckState =
   | { status: "success"; result: ListingEvaluation }
   | { status: "error"; message: string };
 
-function isLikelyListingUrl(value: string): boolean {
+/** What's wrong with the text in the search bar; null when it's empty or a usable listing link. */
+export type UrlProblem = "not_a_url" | "unsupported_site";
+
+function findUrlProblem(value: string): UrlProblem | null {
+  const text = value.trim();
+  if (text === "") return null;
   try {
-    const url = new URL(value.trim());
-    if (url.protocol !== "https:" && url.protocol !== "http:") return false;
-    return /marktplaats\.nl|autoscout24\./i.test(url.hostname);
+    const url = new URL(text);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "not_a_url";
+    return /marktplaats\.nl|autoscout24\./i.test(url.hostname) ? null : "unsupported_site";
   } catch {
-    return false;
+    return "not_a_url";
   }
 }
 
@@ -27,7 +32,8 @@ export function useListingChecker() {
 
   useEffect(() => () => controller.current?.abort(), []);
 
-  const isValid = isLikelyListingUrl(url);
+  const urlProblem = findUrlProblem(url);
+  const isValid = url.trim() !== "" && urlProblem === null;
 
   const submit = async () => {
     if (!isValid) return;
@@ -55,5 +61,5 @@ export function useListingChecker() {
     setState({ status: "idle" });
   };
 
-  return { url, setUrl, isValid, state, submit, reset };
+  return { url, setUrl, isValid, urlProblem, state, submit, reset };
 }

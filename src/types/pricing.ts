@@ -59,6 +59,8 @@ export interface ScrapedListing {
 }
 
 export interface ListingEvaluation {
+  /** Id of the saved result, i.e. the page lives at /result/<id>. Null if it couldn't be saved. */
+  resultId: number | null;
   listing: ScrapedListing;
   estimate: PriceEstimate;
   verdict: ListingVerdict;
@@ -66,8 +68,17 @@ export interface ListingEvaluation {
   diffPct: number | null;
 }
 
-/** A past manual estimate, as reported by GET /history. Listing checks are never logged
- * here — only POST /pricing/estimate records history. */
+/** The listing-check part of a history entry; null on `HistoryEntry.listing` for a manual estimate. */
+export interface HistoryListingCheck {
+  url: string;
+  source: string | null;
+  title: string | null;
+  listedPriceEur: number | null;
+  verdict: string | null;
+  diffPct: number | null;
+}
+
+/** A past estimate or listing check, as reported by GET /history. */
 export interface HistoryEntry {
   id: number;
   createdAt: string;
@@ -81,4 +92,7 @@ export interface HistoryEntry {
   powerKw: number | null;
   doors: number | null;
   estimate: PriceEstimate;
+  listing: HistoryListingCheck | null;
+  /** True if the full result was saved and can be reopened at /result/<id>. */
+  hasResult: boolean;
 }

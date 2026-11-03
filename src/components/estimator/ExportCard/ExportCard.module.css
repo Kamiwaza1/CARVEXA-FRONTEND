@@ -6,6 +6,12 @@
   gap: 14px;
 }
 
+@media print {
+  .card {
+    display: none;
+  }
+}
+
 .title {
   font-size: 0.95rem;
   font-weight: 700;

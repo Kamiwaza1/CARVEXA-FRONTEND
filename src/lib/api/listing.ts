@@ -22,20 +22,16 @@ interface ScrapedListingDto {
 }
 
 interface ListingEvaluationDto {
+  result_id: number | null;
   listing: ScrapedListingDto;
   estimate: PriceEstimateDto;
   verdict: string;
   diff_pct: number | null;
 }
 
-export async function evaluateListing(url: string, signal?: AbortSignal): Promise<ListingEvaluation> {
-  const dto = await apiFetch<ListingEvaluationDto>("/listing/evaluate", {
-    method: "POST",
-    signal,
-    body: JSON.stringify({ url }),
-  });
-
+function mapEvaluation(dto: ListingEvaluationDto): ListingEvaluation {
   return {
+    resultId: dto.result_id,
     listing: {
       source: dto.listing.source as ListingSource,
       url: dto.listing.url,
@@ -58,4 +54,19 @@ export async function evaluateListing(url: string, signal?: AbortSignal): Promis
     verdict: dto.verdict as ListingVerdict,
     diffPct: dto.diff_pct,
   };
+}
+
+export async function evaluateListing(url: string, signal?: AbortSignal): Promise<ListingEvaluation> {
+  const dto = await apiFetch<ListingEvaluationDto>("/listing/evaluate", {
+    method: "POST",
+    signal,
+    body: JSON.stringify({ url }),
+  });
+  return mapEvaluation(dto);
+}
+
+/** A previously saved listing check; 404 (ApiError) if it isn't this browser's. */
+export async function fetchListingResult(id: number, signal?: AbortSignal): Promise<ListingEvaluation> {
+  const dto = await apiFetch<ListingEvaluationDto>(`/listing/results/${id}`, { method: "GET", signal });
+  return mapEvaluation(dto);
 }

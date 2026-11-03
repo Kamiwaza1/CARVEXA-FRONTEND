@@ -62,6 +62,26 @@
   cursor: not-allowed;
 }
 
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: min(720px, 100%);
+  margin: 14px auto 0;
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--danger);
+  background: var(--danger-wash);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+}
+
+.problem svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
 @media (max-width: 520px) {
   .submit {
     padding: 11px 14px;

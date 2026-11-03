@@ -5,47 +5,44 @@ import { fetchHistory } from "@/lib/api/history";
 import type { HistoryEntry } from "@/types/pricing";
 
 export type HistoryState =
-  | { status: "idle" }
   | { status: "loading" }
   | { status: "success"; entries: HistoryEntry[] }
   | { status: "error"; message: string };
 
-/** No request fires until `open()` is called — unlike the catalog, which the form needs
- * immediately, history is only useful once the user actually asks to see it. */
+/** Loads the visitor's own history on mount and again whenever `reload()` is called
+ * (e.g. after a new listing check, so the new entry shows up straight away). */
 export function useHistory() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [state, setState] = useState<HistoryState>({ status: "idle" });
+  // starts as "loading": the mount effect below fetches straight away
+  const [state, setState] = useState<HistoryState>({ status: "loading" });
   const controller = useRef<AbortController>(undefined);
 
-  useEffect(() => () => controller.current?.abort(), []);
+  // setState only ever runs in the promise callbacks, never synchronously
+  const run = (signal: AbortSignal) =>
+    fetchHistory(50, signal).then(
+      (entries) => setState({ status: "success", entries }),
+      (error: unknown) => {
+        if (signal.aborted) return;
+        setState({
+          status: "error",
+          message: error instanceof Error ? error.message : "Something went wrong",
+        });
+      },
+    );
 
-  const load = async () => {
+  const reload = () => {
     controller.current?.abort();
     const current = new AbortController();
     controller.current = current;
     setState({ status: "loading" });
-
-    try {
-      const entries = await fetchHistory(50, current.signal);
-      setState({ status: "success", entries });
-    } catch (error) {
-      if (current.signal.aborted) return;
-      setState({
-        status: "error",
-        message: error instanceof Error ? error.message : "Something went wrong",
-      });
-    }
+    void run(current.signal);
   };
 
-  const open = () => {
-    setIsOpen(true);
-    void load();
-  };
+  useEffect(() => {
+    const current = new AbortController();
+    controller.current = current;
+    void run(current.signal);
+    return () => current.abort();
+  }, []);
 
-  const close = () => {
-    setIsOpen(false);
-    controller.current?.abort();
-  };
-
-  return { isOpen, state, open, close, retry: load };
+  return { state, reload };
 }

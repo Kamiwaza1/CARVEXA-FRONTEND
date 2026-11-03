@@ -33,6 +33,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
+      credentials: "include", // sends/receives the anonymous session cookie that scopes history
       ...init,
       headers: { "Content-Type": "application/json", ...init?.headers },
     });

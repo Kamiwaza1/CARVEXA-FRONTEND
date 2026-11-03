@@ -1,3 +1,11 @@
+.panel {
+  width: min(720px, 100%);
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -15,7 +23,7 @@
 .subtitle {
   font-size: 0.84rem;
   color: var(--text-muted);
-  margin-top: -12px;
+  margin-top: -8px;
 }
 
 .errorNotice {
@@ -65,6 +73,15 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
+}
+
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowLink:hover {
+  text-decoration: underline;
 }
 
 .rowYear {
