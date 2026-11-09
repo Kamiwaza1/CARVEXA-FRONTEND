@@ -60,7 +60,7 @@ export interface ScrapedListing {
 
 export interface ListingEvaluation {
   /** Id of the saved result, i.e. the page lives at /result/<id>. Null if it couldn't be saved. */
-  resultId: number | null;
+  resultId: string | null;
   listing: ScrapedListing;
   estimate: PriceEstimate;
   verdict: ListingVerdict;
@@ -93,6 +93,6 @@ export interface HistoryEntry {
   doors: number | null;
   estimate: PriceEstimate;
   listing: HistoryListingCheck | null;
-  /** True if the full result was saved and can be reopened at /result/<id>. */
-  hasResult: boolean;
+  /** Id of the saved result (reopen at /result/<resultId>); null if none was saved. */
+  resultId: string | null;
 }

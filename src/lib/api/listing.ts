@@ -22,7 +22,7 @@ interface ScrapedListingDto {
 }
 
 interface ListingEvaluationDto {
-  result_id: number | null;
+  result_id: string | null;
   listing: ScrapedListingDto;
   estimate: PriceEstimateDto;
   verdict: string;
@@ -66,7 +66,7 @@ export async function evaluateListing(url: string, signal?: AbortSignal): Promis
 }
 
 /** A previously saved listing check; 404 (ApiError) if it isn't this browser's. */
-export async function fetchListingResult(id: number, signal?: AbortSignal): Promise<ListingEvaluation> {
+export async function fetchListingResult(id: string, signal?: AbortSignal): Promise<ListingEvaluation> {
   const dto = await apiFetch<ListingEvaluationDto>(`/listing/results/${id}`, { method: "GET", signal });
   return mapEvaluation(dto);
 }

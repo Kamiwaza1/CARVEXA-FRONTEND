@@ -50,8 +50,8 @@ export function HistoryList({ state, onRetry }: HistoryListProps) {
             <li key={entry.id} className={styles.row}>
               <div className={styles.rowMain}>
                 <div className={styles.rowTitle}>
-                  {entry.listing && entry.hasResult ? (
-                    <Link href={`/result/${entry.id}`} className={styles.rowLink}>
+                  {entry.listing && entry.resultId ? (
+                    <Link href={`/result/${entry.resultId}`} className={styles.rowLink}>
                       {entry.listing.title ?? `${entry.brand} ${entry.model}`}
                     </Link>
                   ) : (

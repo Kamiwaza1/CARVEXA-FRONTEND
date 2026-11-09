@@ -26,7 +26,7 @@ interface HistoryEntryDto {
   listed_price_eur: number | null;
   verdict: string | null;
   diff_pct: number | null;
-  has_result: boolean;
+  result_id: string | null;
 }
 
 interface HistoryListDto {
@@ -59,7 +59,7 @@ export async function fetchHistory(limit = 50, signal?: AbortSignal): Promise<Hi
       // not persisted to history yet (the history table predates the confidence-signal work)
       confidenceSpreadPct: null,
     },
-    hasResult: item.has_result,
+    resultId: item.result_id,
     listing:
       item.kind === "listing" && item.listing_url
         ? {

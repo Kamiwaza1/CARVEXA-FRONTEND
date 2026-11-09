@@ -16,11 +16,13 @@ type ResultState =
 
 /** A saved listing check on its own page: nothing but the result, so Print / Save PDF
  * produces just the result. */
-export function ResultView({ id }: { id: number }) {
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function ResultView({ id }: { id: string }) {
   const [state, setState] = useState<ResultState>({ status: "loading" });
 
   useEffect(() => {
-    if (!Number.isInteger(id) || id < 1) {
+    if (!UUID_PATTERN.test(id)) {
       // not a real id: no request, and the state is set from a callback to avoid a sync setState
       void Promise.resolve().then(() => setState({ status: "error", message: "That result doesn't exist." }));
       return;
