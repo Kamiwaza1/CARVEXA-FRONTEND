@@ -58,6 +58,7 @@ export async function fetchHistory(limit = 50, signal?: AbortSignal): Promise<Hi
       modelVersion: item.model_version,
       // not persisted to history yet (the history table predates the confidence-signal work)
       confidenceSpreadPct: null,
+      drivers: [],
     },
     resultId: item.result_id,
     listing:

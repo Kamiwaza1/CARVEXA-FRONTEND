@@ -9,6 +9,8 @@ export interface PriceEstimateDto {
   warnings: string[];
   model_version: string;
   confidence_spread_pct: number | null;
+  // absent on results saved before price explanations existed
+  drivers?: { attribute: string; value: string; impact_eur: number }[];
 }
 
 export function mapPriceEstimate(dto: PriceEstimateDto): PriceEstimate {
@@ -20,5 +22,9 @@ export function mapPriceEstimate(dto: PriceEstimateDto): PriceEstimate {
     warnings: dto.warnings,
     modelVersion: dto.model_version,
     confidenceSpreadPct: dto.confidence_spread_pct,
+    // Results saved earlier still carry price-lowering attributes; only the raising ones are shown.
+    drivers: (dto.drivers ?? [])
+      .filter((d) => d.impact_eur > 0)
+      .map((d) => ({ attribute: d.attribute, value: d.value, impactEur: d.impact_eur })),
   };
 }

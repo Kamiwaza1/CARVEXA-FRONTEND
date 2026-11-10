@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/Card/Card";
 import { formatMoney } from "@/lib/format";
 import type { PriceEstimate } from "@/types/pricing";
 import { ModelNotes } from "../ModelNotes/ModelNotes";
+import { PriceDrivers } from "../PriceDrivers/PriceDrivers";
 import { PriceRangeGauge } from "../PriceRangeGauge/PriceRangeGauge";
 import styles from "./ValuationHero.module.css";
 
@@ -35,6 +36,7 @@ export function ValuationHero({ estimate, isLoading, comparePrice, compareLabel 
       </div>
 
       <PriceRangeGauge estimate={estimate} comparePrice={comparePrice} compareLabel={compareLabel} />
+      <PriceDrivers estimate={estimate} />
       <ModelNotes estimate={estimate} />
     </Card>
   );

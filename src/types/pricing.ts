@@ -22,6 +22,16 @@ export interface CarSpec {
   body: string;
 }
 
+/** An attribute of the car that raised the estimate, and by how much. */
+export interface PriceDriver {
+  /** brand_model, year, mileage_km, fuel, transmission, body, num_options, power or doors */
+  attribute: string;
+  /** The car's value for it, as the API formatted it (e.g. "60,000 km", "petrol"). */
+  value: string;
+  /** EUR it adds to the estimate (always positive). */
+  impactEur: number;
+}
+
 export interface PriceEstimate {
   price: number;
   rangeLow: number;
@@ -32,6 +42,9 @@ export interface PriceEstimate {
   /** (rangeHigh - rangeLow) / price, from how much the model's own trees disagree with
    * each other. Higher = less reliable. Null if the deployed model doesn't expose this. */
   confidenceSpreadPct: number | null;
+  /** Attributes that pushed the price up, largest first. Empty when none did or when the
+   * deployed model can't explain itself. */
+  drivers: PriceDriver[];
 }
 
 export type ListingSource = "marktplaats" | "autoscout24";
